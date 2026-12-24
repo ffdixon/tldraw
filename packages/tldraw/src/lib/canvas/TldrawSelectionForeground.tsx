@@ -193,6 +193,7 @@ export const TldrawSelectionForeground: TLSelectionForegroundComponent = track(
 			<svg
 				className="tl-overlays__item tl-selection__fg tl-svg-context"
 				data-testid="selection-foreground"
+				aria-hidden // for the pointer only
 			>
 				<g ref={rSvg}>
 					{shouldDisplayBox && (

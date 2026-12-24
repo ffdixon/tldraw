@@ -11,5 +11,9 @@ export const TldrawHandles: TLHandlesComponent = ({ children }) => {
 
 	if (!shouldDisplayHandles) return null
 
-	return <svg className="tl-user-handles tl-overlays__item">{children}</svg>
+	return (
+		<svg className="tl-user-handles tl-overlays__item" aria-hidden>
+			{children}
+		</svg>
+	)
 }

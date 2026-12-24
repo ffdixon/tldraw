@@ -61,6 +61,7 @@ export const ActionsMenu = memo(function ActionsMenu() {
 			<PopoverPrimitive.Portal container={container}>
 				<PopoverPrimitive.Content
 					className="tlui-popover__content"
+					aria-label={msg('actions-menu.title')}
 					side="bottom"
 					dir="ltr"
 					sideOffset={6}

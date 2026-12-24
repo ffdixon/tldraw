@@ -267,7 +267,12 @@ export const PageMenu = function PageMenu() {
 					<div className="tlui-page-menu__name">{currentPage.name}</div>
 				</Button>
 			</PopoverTrigger>
-			<PopoverContent side="bottom" align="start" sideOffset={6}>
+			<PopoverContent
+				side="bottom"
+				align="start"
+				sideOffset={6}
+				aria-label={msg('page-menu.title')}
+			>
 				<div className="tlui-page-menu__wrapper">
 					<div className="tlui-page-menu__header">
 						<div className="tlui-page-menu__header__title">{msg('page-menu.title')}</div>

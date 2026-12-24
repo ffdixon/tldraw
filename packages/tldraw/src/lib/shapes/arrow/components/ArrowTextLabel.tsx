@@ -1,5 +1,6 @@
 import { TLArrowShape, TLShapeId, VecLike, stopEventPropagation } from '@bigbluebutton/editor'
 import * as React from 'react'
+import { useTranslation } from '../../../ui/hooks/useTranslation/useTranslation'
 import { TextHelpers } from '../../shared/TextHelpers'
 import { ARROW_LABEL_FONT_SIZES, TEXT_PROPS } from '../../shared/default-shape-constants'
 import { useEditableText } from '../../shared/useEditableText'
@@ -27,6 +28,7 @@ export const ArrowTextLabel = React.memo(function ArrowTextLabel({
 		handleInputPointerDown,
 		handleDoubleClick,
 	} = useEditableText(id, 'arrow', text)
+	const msg = useTranslation()
 
 	const finalText = TextHelpers.normalizeTextForDom(text)
 	const hasText = finalText.trim().length > 0
@@ -60,6 +62,7 @@ export const ArrowTextLabel = React.memo(function ArrowTextLabel({
 						ref={rInput}
 						className="tl-text tl-text-input"
 						name="text"
+						aria-label={msg('tool.text')}
 						tabIndex={-1}
 						autoComplete="false"
 						autoCapitalize="false"

@@ -20,7 +20,7 @@ export function TldrawCropHandles({
 	const offset = cropStrokeWidth / 2
 
 	return (
-		<svg className="tl-overlays__item">
+		<svg className="tl-overlays__item" aria-hidden>
 			{/* Top left */}
 			<polyline
 				className="tl-corner-crop-handle"

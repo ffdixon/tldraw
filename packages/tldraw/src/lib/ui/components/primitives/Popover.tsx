@@ -37,16 +37,25 @@ export const PopoverTrigger: FC<{
 }
 export const PopoverContent: FC<{
 	children: React.ReactNode
+	'aria-label'?: string
 	side: 'top' | 'bottom' | 'left' | 'right'
 	align?: 'start' | 'center' | 'end'
 	alignOffset?: number
 	sideOffset?: number
-}> = ({ side, children, align = 'center', sideOffset = 8, alignOffset = 0 }) => {
+}> = ({
+	side,
+	children,
+	align = 'center',
+	sideOffset = 8,
+	alignOffset = 0,
+	'aria-label': ariaLabel,
+}) => {
 	const container = useContainer()
 	return (
 		<PopoverPrimitive.Portal container={container}>
 			<PopoverPrimitive.Content
 				className="tlui-popover__content"
+				aria-label={ariaLabel}
 				side={side}
 				sideOffset={sideOffset}
 				align={align}

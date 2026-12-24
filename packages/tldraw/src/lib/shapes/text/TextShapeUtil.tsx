@@ -19,6 +19,7 @@ import {
 	toDomPrecision,
 	useEditor,
 } from '@bigbluebutton/editor'
+import { useTranslation } from '../../ui/hooks/useTranslation/useTranslation'
 import { createTextSvgElementFromSpans } from '../shared/createTextSvgElementFromSpans'
 import { FONT_FAMILIES, FONT_SIZES, TEXT_PROPS } from '../shared/default-shape-constants'
 import { getFontDefForExport } from '../shared/defaultStyleDefs'
@@ -85,6 +86,7 @@ export class TextShapeUtil extends ShapeUtil<TLTextShape> {
 			handleInputPointerDown,
 			handleDoubleClick,
 		} = useEditableText(id, type, text)
+		const msg = useTranslation()
 
 		return (
 			<HTMLContainer id={shape.id}>
@@ -113,6 +115,7 @@ export class TextShapeUtil extends ShapeUtil<TLTextShape> {
 							ref={rInput}
 							className="tl-text tl-text-input"
 							name="text"
+							aria-label={msg('tool.text')}
 							tabIndex={-1}
 							autoComplete="false"
 							autoCapitalize="false"

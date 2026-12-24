@@ -10,6 +10,7 @@ import {
 	stopEventPropagation,
 } from '@bigbluebutton/editor'
 import React from 'react'
+import { useTranslation } from '../../ui/hooks/useTranslation/useTranslation'
 import { useDefaultColorTheme } from './ShapeFill'
 import { TextHelpers } from './TextHelpers'
 import { LABEL_FONT_SIZES, TEXT_PROPS } from './default-shape-constants'
@@ -53,6 +54,7 @@ export const TextLabel = React.memo(function TextLabel<
 		handleInputPointerDown,
 		handleDoubleClick,
 	} = useEditableText(id, type, text)
+	const msg = useTranslation()
 
 	const finalText = TextHelpers.normalizeTextForDom(text)
 	const hasText = finalText.length > 0
@@ -104,6 +106,7 @@ export const TextLabel = React.memo(function TextLabel<
 						ref={rInput}
 						className="tl-text tl-text-input"
 						name="text"
+						aria-label={msg('tool.text')}
 						tabIndex={-1}
 						autoComplete="false"
 						autoCapitalize="false"

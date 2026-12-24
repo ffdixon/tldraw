@@ -53,7 +53,7 @@ export function MobileStylePanel() {
 					<Icon icon={disableStylePanel ? 'blob' : color?.type === 'mixed' ? 'mixed' : 'blob'} />
 				</Button>
 			</PopoverTrigger>
-			<PopoverContent side="top" align="end">
+			<PopoverContent side="top" align="end" aria-label={msg('style-panel.title')}>
 				<StylePanel isMobile />
 			</PopoverContent>
 		</Popover>
