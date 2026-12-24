@@ -32,6 +32,7 @@ import { registerDefaultSideEffects } from './defaultSideEffects'
 import { defaultTools } from './defaultTools'
 import { TldrawUi, TldrawUiProps } from './ui/TldrawUi'
 import { ContextMenu } from './ui/components/ContextMenu'
+import { ChangeAnnouncer, KeyboardNavigation } from './ui/components/KeyboardNavigation'
 import { usePreloadAssets } from './ui/hooks/usePreloadAssets'
 import { useDefaultEditorAssetsWithOverrides } from './utils/static-assets/assetUrls'
 
@@ -53,7 +54,18 @@ export type TldrawProps = TldrawEditorBaseProps &
 		  }
 	) &
 	TldrawUiProps &
-	Partial<TLExternalContentProps>
+	Partial<TLExternalContentProps> & {
+		/**
+		 * Whether shapes can be selected, added, moved, resized and deleted with the keyboard alone.
+		 * Defaults to false.
+		 */
+		keyboardNavigation?: boolean
+
+		/**
+		 * Whether to tell screen readers what others add and remove. Defaults to false.
+		 */
+		announceChanges?: boolean
+	}
 
 /** @public */
 export function Tldraw(props: TldrawProps) {
@@ -64,6 +76,8 @@ export function Tldraw(props: TldrawProps) {
 		acceptedImageMimeTypes,
 		acceptedVideoMimeTypes,
 		onMount,
+		keyboardNavigation = false,
+		announceChanges = false,
 		...rest
 	} = props
 
@@ -115,6 +129,8 @@ export function Tldraw(props: TldrawProps) {
 					acceptedVideoMimeTypes={acceptedVideoMimeTypes}
 					onMount={onMount}
 				/>
+				{keyboardNavigation && <KeyboardNavigation />}
+				{announceChanges && <ChangeAnnouncer />}
 				{children}
 			</TldrawUi>
 		</TldrawEditor>
