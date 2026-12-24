@@ -371,4 +371,19 @@ export const DEFAULT_TRANSLATION = {
 	'app.poll.y': 'Yes',
 	'app.poll.n': 'No',
 	'app.poll.abstention': 'Abstention',
+	'a11y.canvas': 'Whiteboard',
+	'a11y.toolbar': 'Tools',
+	'a11y.instructions':
+		'Page down and page up select a shape. Arrow keys move it, control and arrow keys resize it, enter edits its text, delete removes it. With a tool for shapes, enter adds one.',
+	'a11y.selected': '{shape}. {index} of {count}.',
+	'a11y.no-shapes': 'No shapes on this page.',
+	'a11y.added': 'Added {shape}.',
+	'a11y.deleted': 'Deleted {shape}.',
+	'a11y.moved': 'Moved to {x}, {y}.',
+	'a11y.resized': 'Resized to {w} by {h}.',
+	'a11y.not-resizable': 'This shape cannot be resized.',
+	'a11y.tool-needs-pointer':
+		'This tool needs a pointer. Choose a shape, arrow, line, text or note.',
+	'a11y.others-added': 'Shapes added by others: {count}.',
+	'a11y.others-removed': 'Shapes removed by others: {count}.',
 }

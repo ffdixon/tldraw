@@ -97,14 +97,15 @@ function _ButtonPicker<T extends string>(props: ButtonPickerProps<T>) {
 	)
 
 	return (
-		<div className={classNames('tlui-buttons__grid')}>
+		<div className={classNames('tlui-buttons__grid')} role="group" aria-label={title}>
 			{items.map((item) => (
 				<Button
 					type="icon"
 					key={item.value}
 					data-id={item.value}
 					data-testid={`style.${uiType}.${item.value}`}
-					aria-label={item.value}
+					aria-label={msg(`${uiType}-style.${item.value}` as TLUiTranslationKey)}
+					aria-pressed={value.type === 'shared' && value.value === item.value}
 					data-state={value.type === 'shared' && value.value === item.value ? 'hinted' : undefined}
 					title={title + ' — ' + msg(`${uiType}-style.${item.value}` as TLUiTranslationKey)}
 					className={classNames('tlui-button-grid__button')}

@@ -136,7 +136,8 @@ function CommonStylePickerSet({
 			<div
 				tabIndex={-1}
 				className="tlui-style-panel__section__common"
-				aria-label="style panel styles"
+				role="group"
+				aria-label={msg('style-panel.title')}
 			>
 				{color === undefined ? null : (
 					<ButtonPicker

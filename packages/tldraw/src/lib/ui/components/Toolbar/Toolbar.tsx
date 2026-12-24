@@ -121,6 +121,8 @@ export const Toolbar = memo(function Toolbar() {
 						className={classNames('tlui-toolbar__tools', {
 							'tlui-toolbar__tools__mobile': breakpoint < 5,
 						})}
+						role="group"
+						aria-label={msg('a11y.toolbar')}
 					>
 						{/* Select / Hand */}
 						{toolbarItems.slice(0, 2).map(({ toolItem }) => {
@@ -256,6 +258,7 @@ function ToolbarButton({
 			title={title}
 			icon={item.icon}
 			data-state={isSelected ? 'selected' : undefined}
+			aria-pressed={isSelected}
 			onClick={() => item.onSelect('toolbar')}
 			onTouchStart={(e) => {
 				preventDefault(e)

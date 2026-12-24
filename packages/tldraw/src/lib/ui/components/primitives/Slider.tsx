@@ -32,7 +32,7 @@ export const Slider = memo(function Slider(props: SliderProps) {
 	}, [editor])
 
 	const handlePointerUp = useCallback(() => {
-		if (!value) return
+		if (value === null) return
 		onValueChange(value, false)
 	}, [value, onValueChange])
 
@@ -41,12 +41,11 @@ export const Slider = memo(function Slider(props: SliderProps) {
 			<Root
 				data-testid={props['data-testid']}
 				className="tlui-slider"
-				area-label="Opacity"
 				dir="ltr"
 				min={0}
 				max={steps}
 				step={1}
-				value={value ? [value] : undefined}
+				value={value === null ? undefined : [value]}
 				onPointerDown={handlePointerDown}
 				onValueChange={handleValueChange}
 				onPointerUp={handlePointerUp}
@@ -55,7 +54,14 @@ export const Slider = memo(function Slider(props: SliderProps) {
 				<Track className="tlui-slider__track" dir="ltr">
 					{value !== null && <Range className="tlui-slider__range" dir="ltr" />}
 				</Track>
-				{value !== null && <Thumb className="tlui-slider__thumb" dir="ltr" />}
+				{value !== null && (
+					<Thumb
+						className="tlui-slider__thumb"
+						dir="ltr"
+						aria-label={title}
+						aria-valuetext={msg(label as TLUiTranslationKey)}
+					/>
+				)}
 			</Root>
 		</div>
 	)
