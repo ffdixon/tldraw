@@ -186,6 +186,7 @@ describe('keyboard navigation', () => {
 	})
 
 	it('announces a move once, when it is over', () => {
+		editor.store.onAfterChange = undefined
 		press('PageDown')
 		press('PageDown')
 		for (let i = 0; i < 3; i++) {
@@ -197,9 +198,12 @@ describe('keyboard navigation', () => {
 		expect(text()).toContain('Moved to 303, 0.')
 	})
 
-	it('announces what is deleted', () => {
+	it('announces what is deleted, in an app that replaces the handlers of the store', () => {
+		editor.store.onAfterChange = undefined
+		editor.store.onAfterDelete = undefined
 		press('PageDown')
 		act(() => void editor.deleteShapes(editor.getSelectedShapeIds()))
+		wait(100)
 		expect(text()).toContain('Deleted Note, first note.')
 	})
 

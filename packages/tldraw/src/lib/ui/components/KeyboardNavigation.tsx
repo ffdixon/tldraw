@@ -26,6 +26,7 @@ const REMOTE_BATCH_MS = 5000
 /** The shapes of a page that has just been opened are not news. */
 const PAGE_SETTLE_MS = 1500
 const MAX_TEXT = 80
+const MAX_DELETED = 3
 
 const RESIZE_KEYS: Record<string, [x: number, y: number]> = {
 	ArrowLeft: [-1, 0],
@@ -296,20 +297,33 @@ export function KeyboardNavigation() {
 			}
 		}
 
-		// Whatever moves or deletes the selection, by whichever key.
-		const removeChange = editor.sideEffects.registerAfterChangeHandler(
-			'shape',
-			(prev, next, source) => {
-				if (source !== 'user' || !isOnCanvas() || !editor.isIn('select.idle')) return
-				if (prev.x === next.x && prev.y === next.y) return
-				if (prev.props !== next.props || !editor.getSelectedShapeIds().includes(next.id)) return
-				announceBounds('a11y.moved')
-			}
+		// Whatever moves or deletes the selection, by whichever key. Not with editor.sideEffects: an app
+		// that sets store.onAfterChange, as BigBlueButton does, replaces those handlers.
+		const stopListening = editor.store.listen(
+			({ changes }) => {
+				if (!isOnCanvas()) return
+				const deleted = Object.values(changes.removed).filter(isShape)
+				if (deleted.length) {
+					announce(
+						deleted
+							.map((shape) =>
+								fill(rMsg.current('a11y.deleted'), { shape: describeShape(shape, rMsg.current) })
+							)
+							.slice(0, MAX_DELETED)
+							.join(' ')
+					)
+				}
+				if (!editor.isIn('select.idle')) return
+				const selected = editor.getSelectedShapeIds()
+				for (const [prev, next] of Object.values(changes.updated)) {
+					if (!isShape(prev) || !isShape(next) || !selected.includes(next.id)) continue
+					if (prev.props === next.props && (prev.x !== next.x || prev.y !== next.y)) {
+						announceBounds('a11y.moved')
+					}
+				}
+			},
+			{ source: 'user', scope: 'document' }
 		)
-		const removeDelete = editor.sideEffects.registerAfterDeleteHandler('shape', (shape, source) => {
-			if (source !== 'user' || !isOnCanvas()) return
-			announce(fill(rMsg.current('a11y.deleted'), { shape: describeShape(shape, rMsg.current) }))
-		})
 
 		canvas.tabIndex = 0
 		canvas.setAttribute('role', 'application')
@@ -319,8 +333,7 @@ export function KeyboardNavigation() {
 		container.addEventListener('focusin', handleFocusIn)
 		return () => {
 			timers.forEach(clearTimeout)
-			removeChange()
-			removeDelete()
+			stopListening()
 			canvas.removeAttribute('tabindex')
 			canvas.removeAttribute('role')
 			canvas.removeAttribute('aria-describedby')
