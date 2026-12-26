@@ -17,13 +17,26 @@ import {
 import * as React from 'react'
 import { MinimapManager } from './MinimapManager'
 
+/** @public */
 export interface MinimapProps {
+	/** The names of the CSS variables with the colors. */
 	shapeFill: string
 	selectFill: string
 	viewportFill: string
+	/** The color of the shapes that `isBackground` picks. Defaults to `shapeFill`. */
+	backgroundFill?: string
+	/** Picks shapes to draw below all others, such as a page that is drawn on. */
+	isBackground?: (id: TLShapeId) => boolean
 }
 
-export function Minimap({ shapeFill, selectFill, viewportFill }: MinimapProps) {
+/** @public */
+export function Minimap({
+	shapeFill,
+	selectFill,
+	viewportFill,
+	backgroundFill = shapeFill,
+	isBackground,
+}: MinimapProps) {
 	const editor = useEditor()
 
 	const rCanvas = React.useRef<HTMLCanvasElement>(null!)
@@ -47,6 +60,7 @@ export function Minimap({ shapeFill, selectFill, viewportFill }: MinimapProps) {
 				shapeFill: style.getPropertyValue(shapeFill).trim(),
 				selectFill: style.getPropertyValue(selectFill).trim(),
 				viewportFill: style.getPropertyValue(viewportFill).trim(),
+				backgroundFill: style.getPropertyValue(backgroundFill).trim(),
 			}
 
 			minimap.render()
@@ -54,7 +68,7 @@ export function Minimap({ shapeFill, selectFill, viewportFill }: MinimapProps) {
 		return () => {
 			win.cancelAnimationFrame(raf)
 		}
-	}, [editor, selectFill, shapeFill, viewportFill, minimap, isDarkMode])
+	}, [editor, selectFill, shapeFill, viewportFill, backgroundFill, minimap, isDarkMode])
 
 	const onDoubleClick = React.useCallback(
 		(e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -225,10 +239,11 @@ export function Minimap({ shapeFill, selectFill, viewportFill }: MinimapProps) {
 			})
 
 			minimap.pageBounds = allShapeBounds
+			minimap.isBackground = isBackground
 			minimap.collaborators = presences.get()
 			minimap.render()
 		},
-		[editor, minimap]
+		[editor, minimap, isBackground]
 	)
 
 	return (

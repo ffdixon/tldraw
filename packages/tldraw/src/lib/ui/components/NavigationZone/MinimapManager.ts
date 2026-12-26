@@ -18,7 +18,10 @@ export class MinimapManager {
 		shapeFill: 'rgba(144, 144, 144, .1)',
 		selectFill: '#2f80ed',
 		viewportFill: 'rgba(144, 144, 144, .1)',
+		backgroundFill: 'rgba(144, 144, 144, .1)',
 	}
+
+	isBackground?: (id: TLShapeId) => boolean
 
 	id = uniqueId()
 	cvs: HTMLCanvasElement | null = null
@@ -91,10 +94,11 @@ export class MinimapManager {
 	}
 
 	getScreenPoint = (x: number, y: number) => {
-		const { canvasScreenBounds } = this
+		// The canvas moves with the layout around it, so its position is read when it is needed.
+		const { left, top } = this.cvs?.getBoundingClientRect() ?? { left: 0, top: 0 }
 
-		const screenX = (x - canvasScreenBounds.minX) * this.dpr
-		const screenY = (y - canvasScreenBounds.minY) * this.dpr
+		const screenX = (x - left) * this.dpr
+		const screenY = (y - top) * this.dpr
 
 		return { x: screenX, y: screenY }
 	}
@@ -216,10 +220,11 @@ export class MinimapManager {
 		const by = ry / 4
 
 		// shapes
+		const backgroundPath = new Path2D()
 		const shapesPath = new Path2D()
 		const selectedPath = new Path2D()
 
-		const { shapeFill, selectFill, viewportFill } = this.colors
+		const { shapeFill, selectFill, viewportFill, backgroundFill } = this.colors
 
 		// When there are many shapes, don't draw rounded rectangles;
 		// consider using the shape's size instead.
@@ -228,7 +233,11 @@ export class MinimapManager {
 		for (let i = 0, n = pageBounds.length; i < n; i++) {
 			pb = pageBounds[i]
 			MinimapManager.roundedRect(
-				selectedShapeIds.includes(pb.id) ? selectedPath : shapesPath,
+				this.isBackground?.(pb.id)
+					? backgroundPath
+					: selectedShapeIds.includes(pb.id)
+					? selectedPath
+					: shapesPath,
 				pb.minX,
 				pb.minY,
 				pb.width,
@@ -237,6 +246,10 @@ export class MinimapManager {
 				clamp(ry, ay, pb.height / by)
 			)
 		}
+
+		// Fill the background path
+		ctx.fillStyle = backgroundFill
+		ctx.fill(backgroundPath)
 
 		// Fill the shapes paths
 		ctx.fillStyle = shapeFill
